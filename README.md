@@ -59,23 +59,28 @@ Based on [this gist](https://gist.github.com/andreamiranda019/8f768ce78ae6a1095d
 
 ## Features
 
-[![][javascript]][javascript-url]
+[![][typescript]][typescript-url]
 [![][react]][react-url]
-[![Framework][badge-framework]][framework-url]
+[![][vite]][vite-url]
+[![][vitest]][vitest-url]
 [![][css]][css-url]
 
-- Using Create React App (CRA)
+- Built with Vite and TypeScript (strict mode)
+- Card network detection (IIN) with live feedback on the card preview
+- Luhn (mod-10) card number validation, plus MM/YY expiry and CVV checks
+- Accessible form: labelled inputs, `aria-invalid`/`aria-describedby`, live error announcements
+- Tested with Vitest and React Testing Library
 - No Style Framework, only pure CSS (Looking at you Bootstrap...)
 - React-Router
 - Mobile Optimized
 
 ## Run It
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app). So is already setup to be wasily developed and run.
+This project is built with [Vite](https://vite.dev/) and [TypeScript](https://www.typescriptlang.org/), so it is already set up to be easily developed and run.
 
 ### Prerequisites
 
-You will need [Node.js](https://nodejs.org) version 8.0 or greater installed on your system.
+You will need [Node.js](https://nodejs.org) version 20.19 or greater installed on your system.
 
 ### Setup
 
@@ -101,7 +106,7 @@ Then start the app with:
 npm start
 ```
 
-The app should now be up and running at http://localhost:3000 🚀
+The app should now be up and running at http://localhost:5173 🚀
 
 ![Component](docs/credit-card.gif)
 
@@ -109,23 +114,31 @@ The app should now be up and running at http://localhost:3000 🚀
 
 In the project directory, you can run:
 
-#### `npm start`
+#### `npm start` / `npm run dev`
 
-Runs the app in the development mode.
+Runs the app in the development mode with Vite's dev server.
 
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+Open [http://localhost:5173](http://localhost:5173) to view it in the browser.
 
 The page will reload if you make edits.
 
-You will also see any lint errors in the console.
-
 #### `npm test`
 
-Launches the test runner in the interactive watch mode.
-
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Runs the test suite once with Vitest. Run `npx vitest` to launch it in watch mode.
 
 ![tests](docs/tests.gif)
+
+#### `npm run typecheck`
+
+Type-checks the whole project with `tsc --noEmit`.
+
+#### `npm run build`
+
+Builds the app for production to the `dist` folder.
+
+#### `npm run preview`
+
+Serves the production build locally.
 
 #### `npm run publish`
 
@@ -214,17 +227,19 @@ Feel free to fork this project and improve it
 [issues-open-shield]: https://img.shields.io/github/issues/Israel-Laguan/credit-card-component?style=for-the-badge
 [issues-url]: https://github.com/Israel-Laguan/credit-card-component/issues
 [issues-closed-shield]: https://img.shields.io/github/issues-closed/Israel-Laguan/credit-card-component?style=for-the-badge
-[badge-framework]: https://img.shields.io/badge/store-Redux-000?style=for-the-badge&logo=redux
-[framework-url]: https://redux.js.org/
 [contributions-welcome]: https://img.shields.io/badge/contributions-welcome-brightgreen.svg?style=for-the-badge
 [badge-apache]: https://img.shields.io/badge/License-Apache%202.0-blue.svg?style=for-the-badge
 [apache-license]: https://opensource.org/licenses/Apache-2.0
-[react]: https://img.shields.io/badge/React-16+-61DAFB?style=for-the-badge&logo=react
-[javascript]: https://img.shields.io/badge/JAVASCRIPT-ES6%2B-F7DF1E?style=for-the-badge&logo=javascript
+[react]: https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react
+[typescript]: https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript
+[vite]: https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite
+[vitest]: https://img.shields.io/badge/Vitest-4-729B1B?style=for-the-badge&logo=vitest
 [css]: https://img.shields.io/badge/style-CSS-1572B6?style=for-the-badge&logo=css3
 
 <!-- URL -->
 
 [react-url]: https://reactjs.org/
+[typescript-url]: https://www.typescriptlang.org/
+[vite-url]: https://vite.dev/
+[vitest-url]: https://vitest.dev/
 [css-url]: https://www.w3schools.com/css/
-[javascript-url]: https://devdocs.io/javascript/

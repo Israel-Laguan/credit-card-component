@@ -1,6 +1,6 @@
 # Challenge
 
-Pass this tode from Ruby to React.
+Pass this todo from Ruby to React.
 
 ```ruby
 # Tech Challenge
@@ -38,7 +38,7 @@ describe "detect_network" do
 end
 ```
 
-## Aditional info
+## Additional info
 
 Write a test and create a component in React that receives the input from the user, pass that input to the function, and returns the Network covering the cases presented in the test.
 
