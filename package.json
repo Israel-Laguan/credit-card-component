@@ -3,11 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
+    "@testing-library/jest-dom": "^5.16.5",
     "@testing-library/react": "^9.5.0",
     "@testing-library/user-event": "^7.2.1",
     "hygen": "^6.2.11",
-    "react": "^16.13.1",
-    "react-dom": "^16.13.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
     "react-icons": "^4.7.1",
     "react-input-mask": "^2.0.4",
     "react-router-dom": "^7.5.2",
@@ -32,6 +33,12 @@
   "eslintConfig": {
     "extends": "react-app"
   },
+  "jest": {
+    "moduleNameMapper": {
+      "^react-router-dom$": "react-router-dom/dist/index.js",
+      "^react-router/dom$": "<rootDir>/node_modules/react-router-dom/node_modules/react-router/dist/development/dom-export.js"
+    }
+  },
   "license": "ISC",
   "browserslist": {
     "production": [
@@ -46,6 +53,6 @@
     ]
   },
   "devDependencies": {
-    "surge": "^0.24.6"
+    "surge": "^0.58.1"
   }
 }
