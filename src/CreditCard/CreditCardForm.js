@@ -42,19 +42,7 @@ const CreditCardForm = ({ card, onchange, handleChangeCode, handleChangeDate, ha
 
 
   const [loading, setloading] = useState('Pay')
-  const [disabled, setdisabled] = useState(true)
 
-  useEffect(() => {
-    const InputForm = document.querySelectorAll('.inputForm')
-    for (const i of InputForm) {
-      if(i.value !== ''){
-        setdisabled(false)
-      }else{
-        setdisabled(true)
-      }
-    }
-  })
-  
   const ToGo = useNavigate()
 
   const ValidationErrorForm = () => {
