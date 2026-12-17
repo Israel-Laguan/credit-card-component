@@ -1,0 +1,14 @@
+# This repository is archived, so Dependabot is turned off.
+# - open-pull-requests-limit: 0 stops version-update PRs.
+# - ignore "*" also makes Dependabot security updates skip every npm dependency.
+# To fully stop security-update PRs, also disable
+# Settings > Code security > Dependabot security updates.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 0
+    ignore:
+      - dependency-name: "*"

@@ -1,230 +1,143 @@
-# Credit Card Component
-
-<!-- PROJECT SHIELDS -->
-
-[![Forks][forks-shield]][forks-url]
-[![Stargazers][stars-shield]][stars-url]
-[![Issues-open][issues-open-shield]][issues-url]
-[![Issues-closed][issues-closed-shield]][issues-url]
-[![Contributors][contributors-shield]][contributors-url]
-[![contributions welcome][contributions-welcome]][issues-url]
-
-<!-- PROJECT LOGO -->
-<br/>
 <p align="center">
-  <a href="https://github.com/Israel-Laguan/credit-card-component/">
-    <img src="https://img.icons8.com/fluent/48/000000/bank-cards.png"/>
-  </a>
-
-  <h2 align="center">
-	Base for a Credit Card component in React
-  </h2>
-  <p align="center">
-    <br/>
-    <a href="https://github.com/Israel-Laguan/credit-card-component/issues">Report a Bug</a>
-    🙋‍♂️
-    <a href="https://github.com/Israel-Laguan/credit-card-component/issues">Request Feature</a>
-  </p>
+  <img src="https://img.icons8.com/fluent/48/000000/bank-cards.png" alt="Bank cards icon" />
 </p>
 
-## Table of Contents
+# Credit Card Component
 
-- [Credit Card Component](#credit-card-component)
-- [Live Version Here](#live-version-here)
-- [The Project](#the-project)
-  - [Features](#features)
-  - [Run It](#run-it)
-    - [Prerequisites](#prerequisites)
-    - [Setup](#setup)
-    - [Available Scripts](#available-scripts)
-      - [`npm start`](#npm-start)
-      - [`npm test`](#npm-test)
-      - [`npm run publish`](#npm-run-publish)
-  - [Author](#author)
-  - [Contributing](#contributing)
-  - [Show your support](#show-your-support)
-  - [License](#license)
+A credit card checkout form built with React. It detects the card network (Visa, MasterCard, American Express, Diners Club) live as you type.
 
-# [Live Version Here](http://credit-card-component.surge.sh/)
+> [!NOTE]
+> **This repository is archived.** It's read-only and kept as a reference or portfolio piece, and it's no longer maintained. Issues and pull requests aren't accepted, but you're welcome to fork it.
 
-![discover](docs/credit-card-component.png)
+[![Status: archived][badge-archived]](#)
+[![React 18][badge-react]][react-url]
+[![JavaScript][badge-javascript]][javascript-url]
+[![CSS][badge-css]][css-url]
+[![Jest][badge-jest]][jest-url]
+[![License: Apache 2.0][badge-apache]](LICENSE)
 
-# The Project
+## Demo
 
-Card type detection using regex for a credit card form component. As managing money for programmers is important, we have to make sure things like card issuer are as the user says; also we have to take care of the looks.
+**[credit-card-component.surge.sh](http://credit-card-component.surge.sh/)**
 
-This projects shows how to check dynamically for the Network issuing certain cards based on the [Issuer identification number (IIN)](https://en.wikipedia.org/wiki/Payment_card_number). This way we can create better user experience and take care of security issues, for example validating client-side the card number.
+> The hosted demo isn't maintained anymore and may be offline. The screenshots below show the component, and you can always [run it locally](#running-locally).
 
-Based on [this gist](https://gist.github.com/andreamiranda019/8f768ce78ae6a1095d7c42218c168c34)
+![Credit card component screenshot](docs/credit-card-component.png)
+
+![Credit card component in action](docs/credit-card.gif)
+
+## About
+
+This project started as a coding challenge (see [`docs/Challenge.md`](docs/Challenge.md)): port a Ruby card-network detector to React and build a polished checkout form around it.
+
+The card network is detected from the [Issuer Identification Number (IIN)](https://en.wikipedia.org/wiki/Payment_card_number), the first digits of the card number:
+
+| Network          | IIN prefix         | Length     |
+| ---------------- | ------------------ | ---------- |
+| American Express | 34, 37             | 15         |
+| Diners Club      | 38, 39             | 14         |
+| Visa             | 4                  | 13, 16, 19 |
+| MasterCard       | 51–55              | 16         |
+
+The detection logic is in [`src/CreditCard/checkIIN.js`](src/CreditCard/checkIIN.js). It makes a quick prefix-based guess while the user is still typing, then confirms it with a full regex check once the number is long enough. Unit tests are in [`checkIIN.test.js`](src/CreditCard/checkIIN.test.js).
+
+Client-side detection improves the user experience: the card styling updates on the fly and invalid input is caught early. It doesn't replace server-side validation.
 
 ## Features
 
-[![][javascript]][javascript-url]
-[![][react]][react-url]
-[![Framework][badge-framework]][framework-url]
-[![][css]][css-url]
+- Live card-network detection while typing
+- Masked expiry-date input (`MM/YY`)
+- Inline validation messages for name, number, date and code
+- Plain CSS with a neumorphism-inspired design, with no UI framework
+- Mobile-friendly layout
+- Unit tests with Jest and React Testing Library
 
-- Using Create React App (CRA)
-- No Style Framework, only pure CSS (Looking at you Bootstrap...)
-- React-Router
-- Mobile Optimized
+## Tech stack
 
-## Run It
+- [React 18](https://react.dev/) and [React Router 7](https://reactrouter.com/)
+- [Create React App](https://create-react-app.dev/) (`react-scripts` 5)
+- [react-input-mask](https://github.com/sanniassin/react-input-mask) and [react-icons](https://react-icons.github.io/react-icons/)
+- [Jest](https://jestjs.io/) and [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/)
+- [Hygen](https://www.hygen.io/) for component scaffolding
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app). So is already setup to be wasily developed and run.
+## Running locally
 
 ### Prerequisites
 
-You will need [Node.js](https://nodejs.org) version 8.0 or greater installed on your system.
+- [Node.js](https://nodejs.org/) 18 or newer (LTS recommended)
+- npm (included with Node.js)
 
 ### Setup
 
-Get the code by either cloning this repository using git
-
 ```bash
-git clone git@github.com:Israel-Laguan/credit-card-component.git
-```
-
-... or [downloading source code](git@github.com:Israel-Laguan/credit-card-component.git/archive/master.zip) as a zip archive.
-
-![clone](docs/credit-card-clone.gif)
-
-Once downloaded, open the terminal in the project directory, and install dependencies with:
-
-```bash
+git clone https://github.com/Israel-Laguan/credit-card-component.git
+cd credit-card-component
 npm install
-```
-
-Then start the app with:
-
-```bash
 npm start
 ```
 
-The app should now be up and running at http://localhost:3000 🚀
+Or [download the source as a zip](https://github.com/Israel-Laguan/credit-card-component/archive/refs/heads/master.zip).
 
-![Component](docs/credit-card.gif)
+The app runs at <http://localhost:3000>.
 
-### Available Scripts
+### Scripts
 
-In the project directory, you can run:
+| Command                 | Description                                                         |
+| ----------------------- | ------------------------------------------------------------------- |
+| `npm start`             | Starts the development server with hot reload.                      |
+| `npm test`              | Runs the test suite in interactive watch mode.                      |
+| `npm run build`         | Creates an optimized production build in `build/`.                  |
+| `npm run publish`       | Builds and deploys to `credit-card-component.surge.sh` (needs a Surge account). |
+| `npm run new:component` | Scaffolds a new component with Hygen (templates in `.hygen/`).      |
 
-#### `npm start`
+![Running the tests](docs/tests.gif)
 
-Runs the app in the development mode.
+## Project structure
 
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+```text
+src/
+├── CreditCard/      # Form, IIN detection (checkIIN.js) and loading state
+├── MessagesCard/    # Completed / incomplete card messages
+├── MessagesError/   # Field-level validation errors
+├── Completed/       # Checkout success view
+├── shoppingCar/     # Cart summary
+├── App.js
+└── index.js
+```
 
-The page will reload if you make edits.
+## Notes for forks
 
-You will also see any lint errors in the console.
-
-#### `npm test`
-
-Launches the test runner in the interactive watch mode.
-
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-![tests](docs/tests.gif)
-
-#### `npm run publish`
-
-Builds and then publish the app to `surge.sh`, in this case to `http://credit-card-component.surge.sh/`.
+- **Create React App is deprecated.** If you fork this project to keep working on it, migrate to [Vite](https://vite.dev/) or a React framework. See the [React docs on starting a new project](https://react.dev/learn/creating-a-react-app).
+- Dependencies are frozen as of the archive date. Run `npm audit` and update them before deploying anywhere.
 
 ## Author
 
-<table style="width:100%">
-  <tr>
-    <td>
-        <div align="center">
-            <a href="./docs/img/photo.png" target="_blank" rel="author">
-                <img src="https://avatars2.githubusercontent.com/u/36519478?s=460&v=4" style="border-radius: 10%; min-width: 100px;" alt="Israel Laguan's Photo" width="200px">
-            </a>
-            <h2>
-                <a href="https://israel-laguan.github.io/" target="_blank" rel="author">
-                    Israel Laguan
-                </a>
-            </h2>
-        </div>
-    </td>
-    <td>
-        <div align="center">
-            <a href="mailto:israellaguan@gmail.com" target="_blank" rel="author">
-                <img src="https://img.icons8.com/color/48/000000/message-squared.png" alt="My GitHub" height="45px">
-            </a>
-            <h3>
-                <a href="mailto:israellaguan@gmail.com" target="_blank" rel="author">
-                    Email me to israellaguan@gmail.com
-                </a>
-            </h3>
-            <a href="https://www.linkedin.com/in/israellaguan/" target="_blank" rel="author">
-                <img src="https://img.icons8.com/color/48/000000/linkedin.png" alt="My Linkedin" height="45px">
-            </a>
-            <h3>
-                <a href="https://www.linkedin.com/in/israellaguan/" target="_blank" rel="author">
-                    Connect to my Linkedin
-                </a>
-            </h3>
-            <a href="https://github.com/Israel-Laguan" target="_blank" rel="author">
-                <img src="https://img.icons8.com/color/48/000000/github--v1.png" alt="My GitHub" height="45px">
-            </a>
-            <h3>
-                <a href="https://github.com/Israel-Laguan" target="_blank" rel="author">
-                    Check my GitHub Profile
-                </a>
-            </h3>
-        </div>
-    </td>
-  </tr>
-</table>
+**Israel Laguan**
 
-## Contributing
+- Website: [israel-laguan.github.io](https://israel-laguan.github.io/)
+- GitHub: [@Israel-Laguan](https://github.com/Israel-Laguan)
+- LinkedIn: [israellaguan](https://www.linkedin.com/in/israellaguan/)
 
-[![contributions welcome][contributions-welcome]][issues-url]
+## Acknowledgements
 
-🤝 Contributions, issues and feature requests are welcome!
-Feel free to check the [issues page][issues-url].
-
-## Show your support
-
-🤗 Give a ⭐️ if you like this project!
-
-Icons from:
-
-<a target="_blank" href="https://icons8.com">Icons8</a>
-
-Regexs: Adapted form [here](https://www.w3resource.com/javascript/form/credit-card-validation.php)
-Design Idea: [Dribble](https://dribbble.com/shots/11991452-Daily-UI-Challenge-002-Credit-Card-Checkout-Neumorphism)
+- Original idea: [this gist](https://gist.github.com/andreamiranda019/8f768ce78ae6a1095d7c42218c168c34)
+- Regular expressions adapted from [w3resource](https://www.w3resource.com/javascript/form/credit-card-validation.php)
+- Design inspiration: [Daily UI Challenge 002 on Dribbble](https://dribbble.com/shots/11991452-Daily-UI-Challenge-002-Credit-Card-Checkout-Neumorphism)
+- Icons by [Icons8](https://icons8.com)
 
 ## License
 
-[![License][badge-apache]][apache-license]
+Licensed under the [Apache License 2.0](LICENSE).
 
-📝 This project is licensed under the [Apache 2](LICENSE)\
-Feel free to fork this project and improve it
+<!-- Badges -->
 
-<!-- MARKDOWN LINKS & IMAGES -->
-
-[contributors-shield]: https://img.shields.io/github/contributors/Israel-Laguan/credit-card-component?style=for-the-badge
-[contributors-url]: https://github.com/Israel-Laguan/credit-card-component/graphs/contributors
-[forks-shield]: https://img.shields.io/github/forks/Israel-Laguan/credit-card-component?style=for-the-badge
-[forks-url]: https://github.com/Israel-Laguan/credit-card-component/network/members
-[stars-shield]: https://img.shields.io/github/stars/Israel-Laguan/credit-card-component?style=for-the-badge
-[stars-url]: https://github.com/Israel-Laguan/credit-card-component/stargazers
-[issues-open-shield]: https://img.shields.io/github/issues/Israel-Laguan/credit-card-component?style=for-the-badge
-[issues-url]: https://github.com/Israel-Laguan/credit-card-component/issues
-[issues-closed-shield]: https://img.shields.io/github/issues-closed/Israel-Laguan/credit-card-component?style=for-the-badge
-[badge-framework]: https://img.shields.io/badge/store-Redux-000?style=for-the-badge&logo=redux
-[framework-url]: https://redux.js.org/
-[contributions-welcome]: https://img.shields.io/badge/contributions-welcome-brightgreen.svg?style=for-the-badge
-[badge-apache]: https://img.shields.io/badge/License-Apache%202.0-blue.svg?style=for-the-badge
-[apache-license]: https://opensource.org/licenses/Apache-2.0
-[react]: https://img.shields.io/badge/React-16+-61DAFB?style=for-the-badge&logo=react
-[javascript]: https://img.shields.io/badge/JAVASCRIPT-ES6%2B-F7DF1E?style=for-the-badge&logo=javascript
-[css]: https://img.shields.io/badge/style-CSS-1572B6?style=for-the-badge&logo=css3
-
-<!-- URL -->
-
-[react-url]: https://reactjs.org/
-[css-url]: https://www.w3schools.com/css/
-[javascript-url]: https://devdocs.io/javascript/
+[badge-archived]: https://img.shields.io/badge/status-archived-lightgrey?style=for-the-badge
+[badge-react]: https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=white
+[badge-javascript]: https://img.shields.io/badge/JavaScript-ES2015%2B-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black
+[badge-css]: https://img.shields.io/badge/CSS-plain-1572B6?style=for-the-badge&logo=css3&logoColor=white
+[badge-jest]: https://img.shields.io/badge/tested_with-Jest-C21325?style=for-the-badge&logo=jest&logoColor=white
+[badge-apache]: https://img.shields.io/badge/License-Apache_2.0-blue?style=for-the-badge
+[react-url]: https://react.dev/
+[javascript-url]: https://developer.mozilla.org/docs/Web/JavaScript
+[css-url]: https://developer.mozilla.org/docs/Web/CSS
+[jest-url]: https://jestjs.io/
