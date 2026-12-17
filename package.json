@@ -39,7 +39,7 @@
       "^react-router/dom$": "<rootDir>/node_modules/react-router-dom/node_modules/react-router/dist/development/dom-export.js"
     }
   },
-  "license": "ISC",
+  "license": "Apache-2.0",
   "browserslist": {
     "production": [
       ">0.2%",
